@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Countdown Timer</title>
+    <style>
+        body{
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg,#8c9297,#9fc1c3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: #fff;
+        }
+        .container{
+            text-align: center;
+        }
+        h2{
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+        }
+        #timer{
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        .time-box{
+            background: rgba(15, 1, 1, 0.2);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(22, 21, 21, 0.3);
+            min-width: 100px;
+            transition: transform 0.3s ease-in-out;
+        }
+        .timer-box:hover{
+            transform: scale(1.1);
+        }
+        .number{
+            font-size: 2.5rem;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 10px;
+        }
+        .label{
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #f1f1f1;
+        }
+        .finished{
+            font-size: 2rem;
+            margin-top: 20px;
+            animation: pop 1s infinite alternate;
+        }
+        @keyframes pop{
+            from{transform:scale(1);}
+            to{transform: scale(1.1);}
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>⏳CountDown Timer</h2>
+        <div id="timer">
+            <div class="time-box">
+                <span class="number" id="days">00</span>
+                <span class="label">Days</span>
+            </div>
+             <div class="time-box">
+                <span class="number" id="hours">00</span>
+                <span class="label">Hours</span>
+            </div>
+             <div class="time-box">
+                <span class="number" id="minutes">00</span>
+                <span class="label">Minutes</span>
+            </div>
+             <div class="time-box">
+                <span class="number" id="seconds">00</span>
+                <span class="label">Seconds</span>
+            </div>
+        </div>
+        <div id="finished" class="finished"></div>
+    </div>
+    <script>
+        let targetDate=new Date("Aug 24,2025 00:00:00").getTime();
+
+        let countdown=setInterval(function(){
+            let now=new Date().getTime();
+            let distance=targetDate-now;
+
+            let days=Math.floor(distance/(1000*60*60*24));
+            let hours=Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+            let minutes=Math.floor((distance%(1000*60*60))/(1000*60));
+            let seconds=Math.floor((distance%(1000*60))/(1000));
+
+            document.getElementById("days").textContent=days;
+            document.getElementById("hours").textContent=hours;
+            document.getElementById("minutes").textContent=minutes;
+            document.getElementById("seconds").textContent=seconds;
+
+            if(distance<0){
+                clearInterval(countdown);
+                document.getElementById("timer").style.display="none";
+                document.getElementById("finished").textContent="🎉TIME'S UP!";
+
+            }
+
+        },1000);
+    </script>
+
+</body>
+</html>
